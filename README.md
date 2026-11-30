@@ -33,17 +33,18 @@ On a Mac, install [Homebrew](https://brew.sh), then run `brew bundle` in this fo
 
 - `gitconfig` - Git aliases and settings
 - `zshrc` - Completions, colors, aliases, `rezsh` to reload the zsh config, and the prompt
-- `zprofile` - Homebrew's environment if Homebrew is installed, and `~/.local/bin` on `PATH`
+- `zshenv` - Homebrew's `bin` and `sbin` and `~/.local/bin` on `PATH` for every zsh, including commands run over SSH such as `ssh host tmux ls`
+- `zprofile` - Homebrew's full environment if Homebrew is installed, and `~/.local/bin` on `PATH`, for login shells
 - `aliases` - Shell aliases
 - `Brewfile` - The optional tools, for `brew bundle` on a Mac
 
 `setup.sh` adds an `[include]` of this repo's `gitconfig` at the top of `~/.gitconfig`, or of `~/.config/git/config` if only that file exists. Other settings, such as `user.name` and `user.email`, stay in `~/.gitconfig` and override this repo's settings. If they aren't set yet, `setup.sh` asks for them, and pressing Enter skips them.
 
-`setup.sh` adds a line to `~/.zprofile` that sources this repo's `zprofile`, and two lines to `~/.zshrc` that set `GIT_PROMPT_DIR` and source this repo's `zshrc`. Settings for one machine only can stay in `~/.zprofile` and `~/.zshrc`.
+`setup.sh` adds a line to `~/.zshenv` that sources this repo's `zshenv`, a line to `~/.zprofile` that sources this repo's `zprofile`, and two lines to `~/.zshrc` that set `GIT_PROMPT_DIR` and source this repo's `zshrc`. Settings for one machine only can stay in `~/.zshenv`, `~/.zprofile` and `~/.zshrc`.
 
 `setup.sh` also links `~/.aliases` to this repo's `aliases`, and if `~/.bashrc` exists, adds a line to it that sources `~/.aliases`.
 
-The lines that `setup.sh` adds to `~/.gitconfig`, `~/.zprofile` and `~/.zshrc` use the repo's full path. To move the repo, move the folder, delete those lines, and run `setup.sh` again from the new folder. It replaces the `~/.aliases` link too, which moving the folder breaks.
+The lines that `setup.sh` adds to `~/.gitconfig`, `~/.zshenv`, `~/.zprofile` and `~/.zshrc` use the repo's full path. To move the repo, move the folder, delete those lines, and run `setup.sh` again from the new folder. It replaces the `~/.aliases` link too, which moving the folder breaks.
 
 ## Prompt
 
