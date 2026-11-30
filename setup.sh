@@ -116,8 +116,9 @@ elif ! git -c advice.detachedHead=false clone --branch "$GIT_PROMPT_VERSION" htt
     echo "Couldn't clone git-prompt.zsh, so the prompt will leave out git status. Run setup.sh again to retry."
 fi
 
-# Load this repo's zprofile and zshrc from ~/.zprofile and ~/.zshrc,
-# which keep any settings for one machine only
+# Load this repo's zshenv, zprofile and zshrc from ~/.zshenv, ~/.zprofile and
+# ~/.zshrc, which keep any settings for one machine only
+add_line ~/.zshenv "source \"$DOTFILES_DIR/zshenv\""
 add_line ~/.zprofile "source \"$DOTFILES_DIR/zprofile\""
 if [ -z "$zshrc_sets_prompt_dir" ]; then
     add_line ~/.zshrc "export GIT_PROMPT_DIR=\"$GIT_PROMPT_DIR\""
